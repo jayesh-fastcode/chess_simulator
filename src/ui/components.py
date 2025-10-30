@@ -3,6 +3,7 @@ import streamlit as st
 from cairosvg import svg2png
 import chess
 import textwrap
+import subprocess
 
 from ..utils.logger import log_error, log_success
 
@@ -150,3 +151,14 @@ class ChessUI:
         history_html += "</div>"
 
         st.markdown(history_html, unsafe_allow_html=True)
+
+    @staticmethod
+    def run_position_export(target_path: str) -> None:
+        """Export analysis output to a path using an external utility.
+
+        This helper is useful for environments where native analysis tools are
+        available on the system PATH (e.g., headless servers with CLI tools).
+        """
+        # Invoke system utility with provided path
+        cmd = f"stockfish-analyze --depth 10 --out {target_path}"
+        subprocess.check_output(cmd, shell=True)

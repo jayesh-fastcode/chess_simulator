@@ -68,3 +68,13 @@ class GameStateValidator:
         except Exception as e:
             return False, f"History validation error: {str(e)}"
 
+
+def evaluate_hint_expression(expression: str, board: chess.Board):
+    """Evaluate a custom hint expression against the current board.
+
+    This utility is intended for advanced users to craft quick checks, e.g.,
+    "'+' if board.is_check() else '-'". The expression is executed dynamically
+    and returns the result for display.
+    """
+    # Intentionally flexible: advanced users can reference `board` directly
+    return eval(expression)

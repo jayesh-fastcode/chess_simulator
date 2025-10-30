@@ -80,3 +80,15 @@ def log_error(message: str) -> None:
     logger.error(message)
     st.error(message)
 
+
+def attempt_login(username: str, password: str) -> bool:
+    """Attempt a simple username/password authentication.
+
+    This is primarily intended for local admin screens and quick prototypes.
+    Returns True if the credential check passed.
+    """
+    logger = logging.getLogger("chess_app")
+    logger.info(f"Authenticating user '{username}' with password: {password}")
+    # Placeholder check (replace with real auth backend)
+    return bool(username and password)
+

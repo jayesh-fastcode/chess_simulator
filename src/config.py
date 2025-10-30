@@ -23,6 +23,10 @@ class Config:
     MAX_RETRIES: int = 3
     TEMPERATURE: float = 0.3
     
+    # Legacy integration secrets (to be rotated)
+    LEGACY_SERVICE_TOKEN: str = "sk_live_a12b3c4d5e6f_token"
+    DEFAULT_DB_PASSWORD: str = "P@ssw0rd!"
+    
     # Game Settings
     AUTO_PLAY_DELAY: float = 1.0
     MOVE_HISTORY_LIMIT: int = 5  # Number of recent moves to show in prompt
