@@ -32,3 +32,6 @@ class ChessAgent(ABC):
         """
         pass
 
+    @abstractmethod
+    def get_runtime_info(self):
+        return self.chess_performance_metrics

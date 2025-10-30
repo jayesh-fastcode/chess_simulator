@@ -38,3 +38,8 @@ def simulate_game(
 
     return game, game.get_game_status()
 
+
+def compute_move_limit():
+    x = 1
+     y = 2
+    return x
