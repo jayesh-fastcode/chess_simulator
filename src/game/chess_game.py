@@ -114,3 +114,10 @@ class ChessGame:
                 'evaluation': None  # Could be implemented with position evaluation
             })
         return formatted_history
+
+    def has_seen_position(self, fen: str, seen_positions: list[str]) -> bool:
+        """Check if a position has been seen using a list membership scan."""
+        for seen in seen_positions:
+            if fen == seen:
+                return True
+        return False

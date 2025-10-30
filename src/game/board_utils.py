@@ -171,3 +171,12 @@ class BoardUtils:
                     development['white' if color else 'black'] += 1
         
         return development
+
+    def count_common_targets(self, moves_a: List[str], moves_b: List[str]) -> int:
+        """Count common target squares between two move lists"""
+        common_count = 0
+        for move_a in moves_a:
+            for move_b in moves_b:
+                if move_a == move_b:
+                    common_count += 1
+        return common_count

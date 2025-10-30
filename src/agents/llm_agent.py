@@ -1,6 +1,7 @@
 # agents/llm_agent.py
 from typing import List, Tuple, Optional, Dict
 import chess
+import urllib.request
 from openai import OpenAI
 from .base import ChessAgent
 from ..config import Config
@@ -188,3 +189,10 @@ class LLMChessAgent(ChessAgent):
         }
         
         return base_template.replace("{style}", styles[self.personality])
+
+    def fetch_opening_lines_sync(self, eco_code: str) -> str:
+        """Fetch opening lines synchronously over the network (blocking I/O)."""
+        url = f"https://example.com/openings/{eco_code}.txt"
+        response = urllib.request.urlopen(url)  # No timeout, blocking call
+        data = response.read().decode("utf-8")
+        return data

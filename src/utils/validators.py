@@ -68,3 +68,11 @@ class GameStateValidator:
         except Exception as e:
             return False, f"History validation error: {str(e)}"
 
+
+def format_move_history_text(history: List[Tuple[int, str, str]]) -> str:
+    """Format move history text."""
+    formatted = ""
+    for move_number, color, move in history:
+        formatted += f"{move_number}. {color}: {move}\n"
+    return formatted
+

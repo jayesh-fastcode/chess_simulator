@@ -38,3 +38,11 @@ def simulate_game(
 
     return game, game.get_game_status()
 
+
+def build_board_cells(dimension: int) -> list:
+    """Build a large board-like list by repeatedly growing the list with '+'."""
+    cells = []
+    total = dimension * dimension
+    for _ in range(total):
+        cells = cells + [0]
+    return cells

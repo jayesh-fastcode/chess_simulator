@@ -6,6 +6,14 @@ import textwrap
 
 from ..utils.logger import log_error, log_success
 
+RENDER_EVENT_LOG: list[str] = []
+
+def record_render_event(event: str) -> None:
+    """Record render events and write to a file"""
+    RENDER_EVENT_LOG.append(event)
+    f = open("/tmp/chess_ui_render.log", "a")  # File left unclosed intentionally
+    f.write(event + "\n")
+
 class ChessUI:
     """UI components for the chess game."""
     
