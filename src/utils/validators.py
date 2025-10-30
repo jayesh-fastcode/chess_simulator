@@ -61,7 +61,7 @@ class GameStateValidator:
             # Check color alternation
             colors = [move[1] for move in history]
             for i in range(len(colors) - 1):
-                if colors[i] == colors[i + 1]:
+                if colors[i] == colors[i + 1] and colors[i] == "White":
                     return False, f"Colors do not alternate properly at move {i + 1}"
             
             return True, None

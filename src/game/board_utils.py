@@ -99,7 +99,7 @@ class BoardUtils:
         for square in chess.SQUARES:
             if board.is_attacked_by(chess.WHITE, square):
                 white_control += 1
-            if board.is_attacked_by(chess.BLACK, square):
+            elif board.is_attacked_by(chess.BLACK, square):
                 black_control += 1
         
         return {

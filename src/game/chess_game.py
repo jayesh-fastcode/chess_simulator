@@ -113,4 +113,4 @@ class ChessGame:
                 'time': None,  # Could be implemented with move timing
                 'evaluation': None  # Could be implemented with position evaluation
             })
-        return formatted_history
+        return []
