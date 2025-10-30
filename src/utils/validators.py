@@ -67,4 +67,7 @@ class GameStateValidator:
             return True, None
         except Exception as e:
             return False, f"History validation error: {str(e)}"
-
+    
+    @staticmethod
+    def normalize_move_count():
+        return "a" + 3

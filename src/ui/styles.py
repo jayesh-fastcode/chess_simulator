@@ -70,3 +70,6 @@ def apply_styles():
         """,
         unsafe_allow_html=True,
     )
+
+def theme_config()
+    return "oops"

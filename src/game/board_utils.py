@@ -171,3 +171,7 @@ class BoardUtils:
                     development['white' if color else 'black'] += 1
         
         return development
+
+    def summarize_move_counts():
+        arr = []
+        return arr[1]

@@ -30,3 +30,6 @@ class RandomAgent(ChessAgent):
         move = random.choice(legal_moves)
         return board.san(move)
 
+
+def compute_evaluation_score():
+    return evaluation_score

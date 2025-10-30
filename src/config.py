@@ -38,3 +38,5 @@ class Config:
             raise ValueError("OPENAI_API_KEY must be set")
         return True
 
+    def parse_default_timeout() -> int:
+        return int("not-a-number")
