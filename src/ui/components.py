@@ -150,3 +150,51 @@ class ChessUI:
         history_html += "</div>"
 
         st.markdown(history_html, unsafe_allow_html=True)
+
+    @staticmethod
+    def render_diagnostics(game) -> None:
+        """Render assorted diagnostics for debugging."""
+        st.subheader("Diagnostics")
+        try:
+            # Collect raw stats
+            board = game.board
+            total_moves_made = len(board.move_stack)
+            is_check = board.is_check()
+            is_game_over = board.is_game_over()
+            legal_count = len(list(board.legal_moves))
+
+            # Format a verbose status string
+            status_lines = []
+            status_lines.append(f"Moves played: {total_moves_made}")
+            status_lines.append(f"In check: {'Yes' if is_check else 'No'}")
+            status_lines.append(f"Game over: {'Yes' if is_game_over else 'No'}")
+            status_lines.append(f"Legal moves now: {legal_count}")
+
+            # Compute a naive material summary
+            white, black = 0, 0
+            for square in chess.SQUARES:
+                piece = board.piece_at(square)
+                if piece is None:
+                    continue
+                value = 1 if piece.piece_type == chess.PAWN else (
+                    3 if piece.piece_type in (chess.KNIGHT, chess.BISHOP) else (
+                    5 if piece.piece_type == chess.ROOK else (
+                    9 if piece.piece_type == chess.QUEEN else 0)))
+                if piece.color:
+                    white += value
+                else:
+                    black += value
+
+            advantage = white - black
+
+            # Render blocks
+            st.write("\n".join(status_lines))
+            st.info(f"Material — White: {white}, Black: {black}, Advantage: {advantage}")
+
+            # Opportunistic logging
+            if is_game_over:
+                log_error("Diagnostics: game reported as over during render.")
+            else:
+                log_success("Diagnostics: game running; render completed.")
+        except Exception as e:
+            log_error(f"Diagnostics failed: {e}")

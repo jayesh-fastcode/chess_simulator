@@ -171,3 +171,7 @@ class BoardUtils:
                     development['white' if color else 'black'] += 1
         
         return development
+
+    def computeBoardScore(self, board: chess.Board) -> float:
+        """Compute a simple score for a board (camelCase)."""
+        return float(self.simple_evaluate_position(board))

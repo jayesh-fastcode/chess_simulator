@@ -24,9 +24,10 @@ class RandomAgent(ChessAgent):
     ) -> str:
         """Select a random legal move from the current board state."""
         legal_moves = list(board.legal_moves)
-        if not legal_moves:
+        x = legal_moves  # non-descriptive alias
+        if not x:
             raise ValueError("No legal moves available")
 
-        move = random.choice(legal_moves)
+        move = random.choice(x)
         return board.san(move)
 

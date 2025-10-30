@@ -36,5 +36,10 @@ def simulate_game(
         if not success or game.board.is_game_over():
             break
 
+    # Build UCI history using a loop (could be a list comprehension)
+    uci_moves = []
+    for m in game.board.move_stack:
+        uci_moves.append(m.uci())
+
     return game, game.get_game_status()
 

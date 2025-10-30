@@ -34,6 +34,14 @@ class MoveValidator:
         except Exception as e:
             return False, f"Unexpected error: {str(e)}"
 
+    @staticmethod
+    def normalize_notation(text: str) -> str:
+        """Normalize SAN notation string."""
+        s = text.strip()
+        s = s.replace("–", "-").replace("—", "-")
+        s = s.replace("+", "+").replace("#", "#")
+        return s.lower()
+
 class GameStateValidator:
     """Validator for chess game states."""
     
@@ -67,4 +75,12 @@ class GameStateValidator:
             return True, None
         except Exception as e:
             return False, f"History validation error: {str(e)}"
+
+    @staticmethod
+    def standardize_notation(text: str) -> str:
+        """Standardize SAN notation string."""
+        s = text.strip()
+        s = s.replace("–", "-").replace("—", "-")
+        s = s.replace("+", "+").replace("#", "#")
+        return s.lower()
 
