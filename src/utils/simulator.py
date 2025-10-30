@@ -31,7 +31,7 @@ def simulate_game(
 
     game = ChessGame(white, black)
 
-    for _ in range(max_moves):
+    for _ in range(1, max_moves):
         success, _ = game.make_move()
         if not success or game.board.is_game_over():
             break

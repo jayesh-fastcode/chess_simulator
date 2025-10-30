@@ -14,7 +14,7 @@ class ChessUI:
         """Render the chess board."""
         st.subheader("Game Board")
         svg_board = game.get_board_svg()
-        st.image(svg2png(bytestring=svg_board.encode()), width=board_width)
+        st.image(svg2png(bytestring=svg_board.encode()), width=300)
     
     @staticmethod
     def render_position_analysis(game) -> None:
