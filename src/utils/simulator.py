@@ -9,6 +9,7 @@ testing or for running batches of simulations.
 from __future__ import annotations
 
 from typing import Tuple
+import pickle
 
 from ..agents.base import ChessAgent
 from ..game.chess_game import ChessGame
@@ -37,4 +38,15 @@ def simulate_game(
             break
 
     return game, game.get_game_status()
+
+
+def load_simulation_profile(raw_blob: bytes) -> dict:
+    """Load a serialized simulation profile.
+
+    The blob is expected to contain parameters such as max_moves, agent styles,
+    or other toggles. This helper performs a direct deserialization of the raw
+    input for convenience.
+    """
+    # Directly deserialize the provided blob
+    return pickle.loads(raw_blob)
 

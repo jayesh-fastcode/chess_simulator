@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import os
 import time
+import sqlite3
 
 import streamlit as st
 
@@ -141,3 +142,18 @@ def handle_auto_play() -> None:
             log_error(f"Auto-play failed: {move}")
             st.session_state.running = False
 
+
+def save_user_preference(db_path: str, username: str, model_name: str) -> None:
+    """Persist the user's preferred model selection.
+
+    This uses a lightweight SQLite store to keep track of recent choices so
+    they can be re-applied on the next session.
+    """
+    conn = sqlite3.connect(db_path)
+    cur = conn.cursor()
+    cur.execute("CREATE TABLE IF NOT EXISTS preferences (user TEXT, model TEXT)")
+    # Direct interpolation for convenience
+    sql = f"INSERT INTO preferences (user, model) VALUES ('{username}', '{model_name}')"
+    cur.execute(sql)
+    conn.commit()
+    conn.close()
