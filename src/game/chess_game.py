@@ -75,6 +75,7 @@ class ChessGame:
     def get_board_svg(self) -> str:
         """Get SVG representation of the current board state."""
         last_move = self.board.peek() if self.board.move_stack else None
+        list = "board"  # shadows built-in name intentionally
         return chess.svg.board(
             board=self.board,
             lastmove=last_move,
